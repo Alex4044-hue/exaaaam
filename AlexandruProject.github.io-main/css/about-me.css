@@ -1,0 +1,154 @@
+/*  Desktop view */
+* {
+    background-color: bisque;
+}
+
+body {
+    text-align: center;
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+h1 {
+    border-style: double;
+    font-size: 300%;
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 20px auto;
+}
+
+.a, .b, .c {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+    margin: 40px 0;
+}
+
+/* Section A – image right */
+.a img {
+    order: 2;
+    width: 35%;
+}
+.a p {
+    order: 1;
+    border-style: double;
+    padding: 30px;
+    font-size: 200%;
+    width: 50%;
+}
+
+/* Section B – image left */
+.b img {
+    order: 1;          /* Image first */
+    width: 35%;
+}
+.b p {
+    order: 2;          /* Text second */
+    border-style: double;
+    padding: 30px;
+    font-size: 200%;
+    width: 50%;
+}
+
+/* Section C – image right */
+.c img {
+    order: 2;
+    width: 35%;
+}
+.c p {
+    order: 1;
+    border-style: double;
+    padding: 30px;
+    font-size: 200%;
+    width: 50%;
+}
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: flex-end; /* moves links to the right */
+    align-items: center;
+    padding: 15px 30px;
+    position: sticky;  /* keeps it at top while scrolling */
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: darkred;
+}
+
+/* Tablet view */
+@media (max-width: 768px) {
+    .a, .b, .c {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .navbar {
+        justify-content: center; /* center links on smaller screens */
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .navbar a {
+        font-size: 16px;
+    }
+    .a img, .b img, .c img {
+        width: 70%;
+        order: 2; /* Always below paragraph for better readability */
+    }
+
+    .a p, .b p, .c p {
+        width: 85%;
+        font-size: 150%;
+        order: 1;
+    }
+
+    h1 {
+        font-size: 250%;
+    }
+}
+
+/*  Mobile view  */
+@media (max-width: 375px) {
+    .a, .b, .c {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .a img, .b img, .c img {
+        width: 90%;
+        order: 2;
+    }
+
+    .a p, .b p, .c p {
+        width: 95%;
+        font-size: 120%;
+        padding: 15px;
+        order: 1;
+    }
+
+    h1 {
+        font-size: 180%;
+    }
+}
